@@ -1,5 +1,6 @@
 import { recipe } from '@vanilla-extract/recipes';
-import { vars } from '../../styles/theme.css';
+import { vars } from '../../styles/foundation.css';
+import { typography } from '../../styles/typography';
 
 export const button = recipe({
   base: {
@@ -9,7 +10,6 @@ export const button = recipe({
     border: 'none',
     cursor: 'pointer',
     fontFamily: 'inherit',
-    fontWeight: vars.fontWeight.medium,
     transition: 'background-color 0.15s ease, color 0.15s ease',
     selectors: {
       '&:disabled': {
@@ -21,44 +21,44 @@ export const button = recipe({
   variants: {
     variant: {
       primary: {
-        backgroundColor: vars.color.primary,
-        color: vars.color.textInverse,
+        backgroundColor: vars.color.blue[600],
+        color: vars.color.white,
         selectors: {
-          '&:hover:not(:disabled)': { backgroundColor: vars.color.primaryHover },
-          '&:active:not(:disabled)': { backgroundColor: vars.color.primaryActive },
+          '&:hover:not(:disabled)': { backgroundColor: vars.color.blue[700] },
+          '&:active:not(:disabled)': { backgroundColor: vars.color.blue[800] },
         },
       },
       secondary: {
-        backgroundColor: vars.color.surface,
-        color: vars.color.text,
-        border: `1px solid ${vars.color.border}`,
+        backgroundColor: vars.color.white,
+        color: vars.color.gray[900],
+        border: `1px solid ${vars.color.gray[200]}`,
         selectors: {
-          '&:hover:not(:disabled)': { backgroundColor: vars.color.surfaceMuted },
+          '&:hover:not(:disabled)': { backgroundColor: vars.color.gray[100] },
         },
       },
       ghost: {
         backgroundColor: 'transparent',
-        color: vars.color.text,
+        color: vars.color.gray[900],
         selectors: {
-          '&:hover:not(:disabled)': { backgroundColor: vars.color.surfaceMuted },
+          '&:hover:not(:disabled)': { backgroundColor: vars.color.gray[100] },
         },
       },
     },
     size: {
       sm: {
-        padding: `${vars.space.xs} ${vars.space.sm}`,
-        fontSize: vars.fontSize.sm,
-        borderRadius: vars.radius.sm,
+        ...typography(vars.font.label.medium),
+        padding: `${vars.space[50]} ${vars.space[100]}`,
+        borderRadius: vars.radius[100],
       },
       md: {
-        padding: `${vars.space.sm} ${vars.space.lg}`,
-        fontSize: vars.fontSize.md,
-        borderRadius: vars.radius.md,
+        ...typography(vars.font.body.medium),
+        padding: `${vars.space[100]} ${vars.space[200]}`,
+        borderRadius: vars.radius[200],
       },
       lg: {
-        padding: `${vars.space.md} ${vars.space.xl}`,
-        fontSize: vars.fontSize.lg,
-        borderRadius: vars.radius.md,
+        ...typography(vars.font.body.large),
+        padding: `${vars.space[150]} ${vars.space[300]}`,
+        borderRadius: vars.radius[200],
       },
     },
     fullWidth: {
