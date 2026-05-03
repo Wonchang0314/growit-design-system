@@ -65,6 +65,10 @@ pnpm build-storybook   # Storybook 정적 빌드
 
 - [docs/token.md](./docs/token.md) — 디자인 토큰 철학·네이밍 규칙·design principles
 - [docs/color.md](./docs/color.md) — 컬러 시스템 스펙 (Primitive + Semantic)
+- [docs/typography.md](./docs/typography.md) — 타이포그래피 스펙·사용 가이드
+- [docs/spacing.md](./docs/spacing.md) — 스페이싱 스펙·사용 가이드
+- [docs/radius.md](./docs/radius.md) — Radius 스펙·사용 가이드
+- [docs/progress.md](./docs/progress.md) — 단계별 진행 상황·블로커·미결정 항목
 
 ---
 

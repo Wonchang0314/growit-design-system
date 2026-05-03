@@ -116,6 +116,6 @@ system.category.property.variant.state
 | 카테고리 | 정의 위치 | 문서 |
 | --- | --- | --- |
 | **Color** | `src/styles/foundation.css.ts` (primitive) → `semantic.css.ts` (semantic) | [color.md](./color.md) |
-| **Typography** | `src/styles/foundation.css.ts` `font.*` | (TBD) |
-| **Space** | `src/styles/foundation.css.ts` `space.*` | (TBD) |
-| **Radius** | `src/styles/foundation.css.ts` `radius.*` | (TBD) |
+| **Typography** | `src/styles/foundation.css.ts` `font.*` | [typography.md](./typography.md) |
+| **Space** | `src/styles/foundation.css.ts` `space.*` | [spacing.md](./spacing.md) |
+| **Radius** | `src/styles/foundation.css.ts` `radius.*` | [radius.md](./radius.md) |
