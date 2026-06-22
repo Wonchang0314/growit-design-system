@@ -48,5 +48,8 @@
     "typescript": "^5.7.2",
     "vite": "^5.4.11",
     "vite-plugin-dts": "^4.3.0"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.6.0"
   }
 }
