@@ -67,7 +67,7 @@ Primitive  →  Semantic  →  Component
 - **스타일은 `.css.ts`에서 정의** — 인라인 `style={{}}` 금지 (데모/동적 값 한정 허용).
 - **컴포넌트는 Base UI 위에 확장** — 접근성·키보드 인터랙션은 Base UI에 위임.
 - **Props는 모두 enum** — `variant="primary"` 같은 명시적 값. 자유 입력·서술형 정의 금지.
-- **네이밍 구조 `system.category.property.variant.state` 유지** — 축약어·순번·값 기반 네이밍 금지.
+- **네이밍 구조 `element.role.prominence.state` 유지** (semantic 토큰 기준) — 축약어·순번·값 기반 네이밍 금지.
 
 ---
 

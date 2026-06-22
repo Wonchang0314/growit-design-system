@@ -3,6 +3,7 @@
   "version": "0.0.1",
   "description": "React UI design system built with Vite + vanilla-extract + Base UI",
   "type": "module",
+  "packageManager": "pnpm@10.15.0",
   "license": "MIT",
   "author": "wonchang0314",
   "keywords": [
@@ -54,7 +55,8 @@
     "preview": "vite preview",
     "changeset": "changeset",
     "version": "changeset version",
-    "release": "pnpm build && changeset publish"
+    "release": "pnpm build && changeset publish",
+    "prepublishOnly": "pnpm build"
   },
   "peerDependencies": {
     "react": "^18.0.0",
