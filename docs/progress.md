@@ -6,6 +6,18 @@
 
 ---
 
+## Update (2026-06-22) — Button 수직 슬라이스
+
+- ✅ **Phase 2 블로커 해소** — Notion Foundation 기준 Semantic 토큰 33개 + 임시 state 토큰 정의 (`src/styles/semantic.css.ts`). Dark=기본(`:root`), Light=`[data-theme="light"]`.
+- ✅ `docs/semantic-token-map.md` — primitive→semantic 매핑 단일 출처.
+- ✅ Button → `@base-ui/react` 위 래핑, semantic 토큰만 참조 (primitive 색상 0건). variant: primary(brand)/secondary.
+- ✅ `docs/design.md`, `llms.txt` 작성.
+- ✅ npm 설정: package.json 메타, README, MIT LICENSE, Changesets, 게이트 release 워크플로우.
+- ✅ 검증: typecheck/build/build-storybook 통과, dist 4종 정상, `npm pack` tarball 클린(dist+README+LICENSE), base-ui external.
+- ⬜ 남음: 디자이너 state 토큰 확정 후 임시 토큰 교체, Figma와 props 구조 대조, 외부 샘플앱 install 테스트, 실제 npm publish.
+
+---
+
 ## Phase 1. Foundation (Primitive Tokens)
 
 - ✅ Vite library mode + vanilla-extract + Storybook 부트스트랩
