@@ -1,0 +1,68 @@
+# @growit/design-system
+
+React 디자인 시스템. 토큰(primitive → semantic) + Base UI 위에 래핑한 컴포넌트.
+vanilla-extract zero-runtime CSS. 컴포넌트는 semantic 토큰만 참조한다.
+
+## 설치
+
+```sh
+npm install @growit/design-system
+# peer: react, react-dom (^18). dep: @base-ui/react.
+```
+
+## 사용
+
+```tsx
+import { Button } from '@growit/design-system';
+import '@growit/design-system/styles.css'; // 필수: 토큰 + 컴포넌트 CSS
+
+export function Example() {
+  return <Button variant="primary" size="md">확인</Button>;
+}
+```
+
+## 토큰
+
+```tsx
+import { vars, semantic, semanticState } from '@growit/design-system';
+```
+
+- `vars` — primitive (color/font/space/radius). 실제 값.
+- `semantic` — 역할 기반 토큰. `element.role.prominence` (예: `semantic.bg.fill.brand.primary`, `semantic.text.primary`, `semantic.border.primary`).
+- `semanticState` — 임시 state 토큰 (hover/active 등, 디자이너 협의 전).
+- 컴포넌트 스타일은 **semantic만** 참조. primitive 색상 직접 참조 금지.
+
+## 모드 (Dark / Light)
+
+- 기본 = **Dark** (`:root`).
+- Light = 상위 요소에 `data-theme="light"` 지정.
+
+```tsx
+<div data-theme="light">
+  <Button variant="primary">Light mode</Button>
+</div>
+```
+
+## 컴포넌트
+
+### Button
+
+Base UI Button(`@base-ui/react/button`) 위에 래핑. 접근성·키보드 인터랙션 위임.
+
+Props (모두 enum):
+- `variant`: `"primary" | "secondary"` (기본 `primary`)
+  - `primary` = brand fill (lime 배경 + 어두운 텍스트). 주요 액션.
+  - `secondary` = surface 배경 + border.
+- `size`: `"sm" | "md" | "lg"` (기본 `md`)
+- `fullWidth`: `boolean`
+- 그 외 표준 `<button>` 속성 (`disabled`, `onClick`, `type`, `children`, ...)
+
+```tsx
+<Button variant="primary" size="lg" fullWidth>저장</Button>
+<Button variant="secondary" disabled>취소</Button>
+```
+
+## 문서
+
+- design.md — 설계 철학·토큰·규칙
+- docs/semantic-token-map.md — semantic 33토큰 → primitive 매핑
