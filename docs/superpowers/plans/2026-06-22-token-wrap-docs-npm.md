@@ -97,13 +97,16 @@ git commit -m "docs: extract semantic token map for Button slice (Notion Foundat
 - Modify: `src/index.ts`
 
 **Interfaces:**
-- Consumes: `docs/semantic-token-map.md` (A1), `vars` from `src/styles/foundation.css.ts`.
-- Produces: `export const semantic` — `createThemeContract` 결과. 형태:
-  `semantic.bg.primary.{default|hover|active}`, `semantic.bg.surface.{default|hover}`, `semantic.text.{inverse|primary}.default`, `semantic.border.default.default`. 각 leaf는 CSS 변수 문자열. B2가 참조한다.
+- Consumes: `docs/semantic-token-map.md` (A1, authoritative), `vars` from `src/styles/foundation.css.ts`.
+- Produces:
+  - `export const semantic` — 33개 Notion 토큰 contract. 형태: `semantic.bg.default`, `semantic.bg.surface.{primary|secondary}`, `semantic.bg.fill.brand.{primary|secondary}`, `semantic.bg.fill.{inverse|info|caution|critical|success|warning}`, `semantic.text.{primary|secondary|tertiary|critical|caution|info|success|warning}`, `semantic.border.{primary|secondary|tertiary|brand|success|warning}`, `semantic.icon.{primary|secondary|tertiary|inverse|critical|caution|success|warning}`.
+  - `export const semanticState` — 임시 state contract: `semanticState.bg.fill.brand.{primaryHover|primaryActive}`, `semanticState.bg.surface.primaryHover`, `semanticState.text.onBrand`.
+  - **Dark = 기본**(`:root`), Light = `[data-theme="light"]`.
+  - B2가 두 export를 참조한다.
 
-- [ ] **Step 1: semantic.css.ts 작성**
+- [ ] **Step 1: semantic.css.ts 작성 (전체 코드)**
 
-`src/styles/semantic.css.ts`:
+`src/styles/semantic.css.ts` — `docs/semantic-token-map.md`의 매핑을 그대로 옮긴 것. 전체를 아래로 작성:
 
 ```ts
 import {
@@ -113,52 +116,181 @@ import {
 } from '@vanilla-extract/css';
 import { vars } from './foundation.css';
 
-// 1) 형태(contract) — 값 없음(null). 컴포넌트는 이 키만 참조한다.
+// Notion Foundation 기준 semantic 토큰. element.role.prominence.
+// 컴포넌트는 이 contract만 참조한다.
 export const semantic = createThemeContract({
   bg: {
-    primary: { default: null, hover: null, active: null },
-    surface: { default: null, hover: null },
+    default: null,
+    surface: { primary: null, secondary: null },
+    fill: {
+      brand: { primary: null, secondary: null },
+      inverse: null,
+      info: null,
+      caution: null,
+      critical: null,
+      success: null,
+      warning: null,
+    },
   },
   text: {
-    inverse: { default: null },
-    primary: { default: null },
+    primary: null,
+    secondary: null,
+    tertiary: null,
+    critical: null,
+    caution: null,
+    info: null,
+    success: null,
+    warning: null,
   },
   border: {
-    default: { default: null },
+    primary: null,
+    secondary: null,
+    tertiary: null,
+    brand: null,
+    success: null,
+    warning: null,
+  },
+  icon: {
+    primary: null,
+    secondary: null,
+    tertiary: null,
+    inverse: null,
+    critical: null,
+    caution: null,
+    success: null,
+    warning: null,
   },
 });
 
-// 2) light 매핑 — docs/semantic-token-map.md 의 primitive 참조를 그대로 옮긴다.
-//    (Notion 표가 다른 값을 지정하면 그 값으로 교체)
-const light = {
+// PROVISIONAL: Notion에 state 토큰 미정의("개발자 협의 후 추가 예정").
+// Button 인터랙션용 임시. 디자이너 협의 후 교체.
+export const semanticState = createThemeContract({
   bg: {
-    primary: {
-      default: vars.color.blue[600],
-      hover: vars.color.blue[700],
-      active: vars.color.blue[800],
-    },
-    surface: {
-      default: vars.color.white,
-      hover: vars.color.gray[100],
+    fill: { brand: { primaryHover: null, primaryActive: null } },
+    surface: { primaryHover: null },
+  },
+  text: { onBrand: null },
+});
+
+const dark = {
+  bg: {
+    default: vars.color.zinc[950],
+    surface: { primary: vars.color.neutral[900], secondary: vars.color.neutral[700] },
+    fill: {
+      brand: { primary: vars.color.lime[300], secondary: vars.color.lime[900] },
+      inverse: vars.color.white,
+      info: vars.color.blue[500],
+      caution: vars.color.amber[500],
+      critical: vars.color.red[500],
+      success: vars.color.green[500],
+      warning: vars.color.orange[500],
     },
   },
   text: {
-    inverse: { default: vars.color.white },
-    primary: { default: vars.color.gray[900] },
+    primary: vars.color.white,
+    secondary: vars.color.zinc[400],
+    tertiary: vars.color.neutral[500],
+    critical: vars.color.red[400],
+    caution: vars.color.orange[400],
+    info: vars.color.blue[400],
+    success: vars.color.green[400],
+    warning: vars.color.orange[400],
   },
   border: {
-    default: { default: vars.color.gray[200] },
+    primary: vars.color.zinc[800],
+    secondary: vars.color.neutral[600],
+    tertiary: vars.color.neutral[900],
+    brand: vars.color.lime[300],
+    success: vars.color.green[500],
+    warning: vars.color.orange[500],
+  },
+  icon: {
+    primary: vars.color.white,
+    secondary: vars.color.zinc[400],
+    tertiary: vars.color.neutral[500],
+    inverse: vars.color.zinc[950],
+    critical: vars.color.red[500],
+    caution: vars.color.amber[500],
+    success: vars.color.green[400],
+    warning: vars.color.orange[400],
   },
 };
 
-// 3) :root 에 light 할당
+const light = {
+  bg: {
+    default: vars.color.zinc[50],
+    surface: { primary: vars.color.white, secondary: vars.color.zinc[100] },
+    fill: {
+      brand: { primary: vars.color.lime[300], secondary: vars.color.lime[100] },
+      inverse: vars.color.zinc[200],
+      info: vars.color.blue[500],
+      caution: vars.color.amber[500],
+      critical: vars.color.red[500],
+      success: vars.color.green[500],
+      warning: vars.color.orange[500],
+    },
+  },
+  text: {
+    primary: vars.color.zinc[950],
+    secondary: vars.color.zinc[500],
+    tertiary: vars.color.zinc[400],
+    critical: vars.color.red[600],
+    caution: vars.color.orange[600],
+    info: vars.color.blue[600],
+    success: vars.color.green[600],
+    warning: vars.color.orange[600],
+  },
+  border: {
+    primary: vars.color.zinc[200],
+    secondary: vars.color.zinc[300],
+    tertiary: vars.color.neutral[100],
+    brand: vars.color.lime[300],
+    success: vars.color.green[600],
+    warning: vars.color.orange[600],
+  },
+  icon: {
+    primary: vars.color.zinc[950],
+    secondary: vars.color.zinc[500],
+    tertiary: vars.color.zinc[400],
+    inverse: vars.color.zinc[950],
+    critical: vars.color.red[500],
+    caution: vars.color.amber[500],
+    success: vars.color.green[600],
+    warning: vars.color.orange[600],
+  },
+};
+
+const darkState = {
+  bg: {
+    fill: { brand: { primaryHover: vars.color.lime[400], primaryActive: vars.color.lime[500] } },
+    surface: { primaryHover: vars.color.neutral[800] },
+  },
+  text: { onBrand: vars.color.zinc[950] },
+};
+
+const lightState = {
+  bg: {
+    fill: { brand: { primaryHover: vars.color.lime[400], primaryActive: vars.color.lime[500] } },
+    surface: { primaryHover: vars.color.zinc[100] },
+  },
+  text: { onBrand: vars.color.zinc[950] },
+};
+
+// Dark = 기본 모드
 globalStyle(':root', {
-  vars: assignVars(semantic, light),
+  vars: {
+    ...assignVars(semantic, dark),
+    ...assignVars(semanticState, darkState),
+  },
 });
 
-// 4) 다크 추가 시(나중): 
-//    const dark = { ...동일 형태... };
-//    globalStyle('[data-theme="dark"]', { vars: assignVars(semantic, dark) });
+// Light = 보조 모드
+globalStyle('[data-theme="light"]', {
+  vars: {
+    ...assignVars(semantic, light),
+    ...assignVars(semanticState, lightState),
+  },
+});
 ```
 
 - [ ] **Step 2: index.ts 에 export 추가**
@@ -166,7 +298,7 @@ globalStyle(':root', {
 `src/index.ts` 에 추가 (기존 export 유지):
 
 ```ts
-export { semantic } from './styles/semantic.css';
+export { semantic, semanticState } from './styles/semantic.css';
 ```
 
 - [ ] **Step 3: 타입체크**
@@ -235,16 +367,16 @@ git commit -m "build: add @base-ui/react dependency, mark external"
 - Modify: `src/components/Button/Button.css.ts`
 
 **Interfaces:**
-- Consumes: `semantic` from `src/styles/semantic.css.ts` (A2), `typography` from `src/styles/typography`.
-- Produces: `export const button` recipe (시그니처 불변: `variant`/`size`/`fullWidth`).
+- Consumes: `semantic`, `semanticState` from `src/styles/semantic.css.ts` (A2), `typography` from `src/styles/typography`.
+- Produces: `export const button` recipe. variants: `variant: primary|secondary` (ghost 제거), `size: sm|md|lg`, `fullWidth`.
 
 - [ ] **Step 1: Button.css.ts 전면 교체**
 
-`src/components/Button/Button.css.ts` 전체를 아래로 교체. primitive 참조 0건이어야 한다:
+`src/components/Button/Button.css.ts` 전체를 아래로 교체. 색상의 primitive 직접 참조 0건이어야 한다 (`vars`는 space/radius/font에만):
 
 ```ts
 import { recipe } from '@vanilla-extract/recipes';
-import { semantic } from '../../styles/semantic.css';
+import { semantic, semanticState } from '../../styles/semantic.css';
 import { vars } from '../../styles/foundation.css';
 import { typography } from '../../styles/typography';
 
@@ -266,34 +398,27 @@ export const button = recipe({
   },
   variants: {
     variant: {
+      // primary = brand fill (lime). 라임 배경 위 어두운 텍스트.
       primary: {
-        backgroundColor: semantic.bg.primary.default,
-        color: semantic.text.inverse.default,
+        backgroundColor: semantic.bg.fill.brand.primary,
+        color: semanticState.text.onBrand,
         selectors: {
           '&:hover:not(:disabled):not([data-disabled])': {
-            backgroundColor: semantic.bg.primary.hover,
+            backgroundColor: semanticState.bg.fill.brand.primaryHover,
           },
           '&:active:not(:disabled):not([data-disabled])': {
-            backgroundColor: semantic.bg.primary.active,
+            backgroundColor: semanticState.bg.fill.brand.primaryActive,
           },
         },
       },
+      // secondary = surface + border.
       secondary: {
-        backgroundColor: semantic.bg.surface.default,
-        color: semantic.text.primary.default,
-        border: `1px solid ${semantic.border.default.default}`,
+        backgroundColor: semantic.bg.surface.primary,
+        color: semantic.text.primary,
+        border: `1px solid ${semantic.border.primary}`,
         selectors: {
           '&:hover:not(:disabled):not([data-disabled])': {
-            backgroundColor: semantic.bg.surface.hover,
-          },
-        },
-      },
-      ghost: {
-        backgroundColor: 'transparent',
-        color: semantic.text.primary.default,
-        selectors: {
-          '&:hover:not(:disabled):not([data-disabled])': {
-            backgroundColor: semantic.bg.surface.hover,
+            backgroundColor: semanticState.bg.surface.primaryHover,
           },
         },
       },
@@ -418,9 +543,10 @@ Run: `cat src/components/Button/Button.stories.tsx`
 - [ ] **Step 2: stories 보강**
 
 다음 스토리를 포함시킨다 (기존 CSF 형식 유지):
-- `Primary`, `Secondary`, `Ghost` (각 variant).
+- `AllVariants` — primary, secondary (ghost 없음).
 - `Sizes` — sm/md/lg 한 화면.
-- `States` — 기본 / hover(설명) / disabled (`disabled` prop) / fullWidth.
+- `Disabled`, `FullWidth`.
+- 기본 모드는 dark(`:root`). Storybook 배경을 어둡게 두거나, light 확인용으로 `data-theme="light"` 래퍼 스토리 1개 추가 권장.
 
 예 (CSF3):
 
@@ -430,7 +556,6 @@ export const AllVariants = {
     <div style={{ display: 'flex', gap: 12 }}>
       <Button variant="primary">Primary</Button>
       <Button variant="secondary">Secondary</Button>
-      <Button variant="ghost">Ghost</Button>
     </div>
   ),
 };
@@ -485,8 +610,8 @@ git commit -m "test: cover Button variants/sizes/states in Storybook"
 1. **철학** — 디자이너·개발자·PM·AI가 동일 인터페이스(토큰·props) 공유.
 2. **토큰 3레이어** — Primitive → Semantic → Component. 표로 위치·역할.
 3. **규칙** — Semantic만 참조 / 스타일은 `.css.ts` / props enum / Base UI 확장 / 네이밍 `system.category.property.variant.state`.
-4. **다크모드** — contract + assignVars 구조, `[data-theme="dark"]` 추가 방식.
-5. **토큰 레퍼런스** — 이 슬라이스의 semantic 토큰 표 (`docs/semantic-token-map.md`에서 복사).
+4. **모드** — **Dark = 기본**(`:root`), Light = `[data-theme="light"]`. contract + assignVars 구조. state 토큰은 임시(디자이너 협의 전).
+5. **토큰 레퍼런스** — semantic 토큰 33개 표 (`docs/semantic-token-map.md`에서 복사) + Button variant 매핑.
 6. 관련 문서 링크 (token/color/typography/spacing/radius).
 
 - [ ] **Step 2: 커밋**
@@ -534,10 +659,14 @@ import { vars, semantic } from '@growit/design-system';
 ### Button
 Base UI Button 래핑. a11y/키보드 위임.
 Props (모두 enum):
-- variant: "primary" | "secondary" | "ghost"  (기본 primary)
+- variant: "primary" | "secondary"  (기본 primary. primary=brand/lime, secondary=surface+border)
 - size: "sm" | "md" | "lg"  (기본 md)
 - fullWidth: boolean
 - + 표준 <button> 속성 (disabled, onClick, type, ...)
+
+## 테마(모드)
+- 기본 = Dark (:root). Light = 상위 요소에 data-theme="light".
+- import { semantic, semanticState } from '@growit/design-system';
 ```
 
 - [ ] **Step 2: 커밋**
