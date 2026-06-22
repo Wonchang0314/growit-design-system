@@ -1,8 +1,33 @@
 {
   "name": "@growit/design-system",
   "version": "0.0.1",
-  "description": "React UI design system built with Vite + vanilla-extract",
+  "description": "React UI design system built with Vite + vanilla-extract + Base UI",
   "type": "module",
+  "license": "MIT",
+  "author": "wonchang0314",
+  "keywords": [
+    "react",
+    "design-system",
+    "ui",
+    "components",
+    "vanilla-extract",
+    "base-ui",
+    "design-tokens"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wonchang0314/growit-design-system.git"
+  },
+  "homepage": "https://github.com/wonchang0314/growit-design-system#readme",
+  "bugs": {
+    "url": "https://github.com/wonchang0314/growit-design-system/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "files": [
     "dist"
   ],
