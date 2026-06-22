@@ -1,4 +1,5 @@
 import { recipe } from '@vanilla-extract/recipes';
+import { semantic, semanticState } from '../../styles/semantic.css';
 import { vars } from '../../styles/foundation.css';
 import { typography } from '../../styles/typography';
 
@@ -12,7 +13,7 @@ export const button = recipe({
     fontFamily: 'inherit',
     transition: 'background-color 0.15s ease, color 0.15s ease',
     selectors: {
-      '&:disabled': {
+      '&:disabled, &[data-disabled]': {
         cursor: 'not-allowed',
         opacity: 0.5,
       },
@@ -20,27 +21,28 @@ export const button = recipe({
   },
   variants: {
     variant: {
+      // primary = brand fill (lime). 라임 배경 위 어두운 텍스트.
       primary: {
-        backgroundColor: vars.color.blue[600],
-        color: vars.color.white,
+        backgroundColor: semantic.bg.fill.brand.primary,
+        color: semanticState.text.onBrand,
         selectors: {
-          '&:hover:not(:disabled)': { backgroundColor: vars.color.blue[700] },
-          '&:active:not(:disabled)': { backgroundColor: vars.color.blue[800] },
+          '&:hover:not(:disabled):not([data-disabled])': {
+            backgroundColor: semanticState.bg.fill.brand.primaryHover,
+          },
+          '&:active:not(:disabled):not([data-disabled])': {
+            backgroundColor: semanticState.bg.fill.brand.primaryActive,
+          },
         },
       },
+      // secondary = surface + border.
       secondary: {
-        backgroundColor: vars.color.white,
-        color: vars.color.gray[900],
-        border: `1px solid ${vars.color.gray[200]}`,
+        backgroundColor: semantic.bg.surface.primary,
+        color: semantic.text.primary,
+        border: `1px solid ${semantic.border.primary}`,
         selectors: {
-          '&:hover:not(:disabled)': { backgroundColor: vars.color.gray[100] },
-        },
-      },
-      ghost: {
-        backgroundColor: 'transparent',
-        color: vars.color.gray[900],
-        selectors: {
-          '&:hover:not(:disabled)': { backgroundColor: vars.color.gray[100] },
+          '&:hover:not(:disabled):not([data-disabled])': {
+            backgroundColor: semanticState.bg.surface.primaryHover,
+          },
         },
       },
     },
